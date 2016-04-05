@@ -5,7 +5,7 @@
 
 We're trying to get ofonod working with 4.6-rc1 right now.
 Ofono needs two things:
-* the phonet0 network device
+* the `phonet0` network device
 * exported GPIOS in `/dev/cmt/`
 
 ### `phonet0` device
