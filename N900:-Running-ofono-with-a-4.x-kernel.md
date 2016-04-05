@@ -30,3 +30,6 @@ Start ofonod in debug mode and in foreground:
 
 ### Trying to find the modem
 In the [ofono source code](https://git.kernel.org/cgit/network/ofono/ofono.git/tree/test), there are some python3 scripts, that can execute basic commands. Try out `list-modems` or `enable-modem` for example. *On my machine it does not work yet.* See also the usage descriptions from [this mail](http://permalink.gmane.org/gmane.linux.kernel/1700770).
+
+## Troubleshooting
+I guess after symlinking, systemd was stuck at booting with the message "waiting for all network devices". Pressing `CTRL+C` continues booting though.
