@@ -15,6 +15,7 @@ SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="?*", KERNEL=="up
 ```
 Add this, for example to: `/etc/udev/rules.d/99-rename-upnlink-to-phonet0.rules`. None of the usual udev reload rule commands worked for me, but the device was renamed after a reboot.
 
+**Alternatively** try to edit the rules in `/lib/udev/rules.d/97-ofono.rules` (Debian path).
 
 ### Exported GPIOS in `/dev/cmt/`
 Right before starting ofonod, execute the following:
