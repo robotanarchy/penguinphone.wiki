@@ -33,7 +33,7 @@ Use the [linux-n900](https://github.com/pali/linux-n900) kernel (eg. with the [d
 * `OFONO_ISI_DEBUG=1 OFONO_ISI_TRACE=1 ofonod -nd`
 
 ## Using ofonod
-Ofono provides a D-Bus interface. There are various ways to interact with that, using the python3 test scripts from the [ofono source code](https://git.kernel.org/cgit/network/ofono/ofono.git/tree/test), using [mdbus2](http://permalink.gmane.org/gmane.linux.kernel/1700770) and many others.
+Ofono provides a D-Bus interface. There are various ways to interact with that, using the python3 test scripts from the [ofono source code](https://git.kernel.org/cgit/network/ofono/ofono.git/tree/test), using [mdbus2](http://permalink.gmane.org/gmane.linux.kernel/1700770) and many others. [Here](http://musicnaut.iki.fi/comp/linux/nokia_modem.html) is nice step-by-step guide using mdbus2.
 
 Example with the Python3 scripts:
 ```
@@ -50,6 +50,7 @@ I guess after symlinking, systemd was stuck at booting with the message "waiting
 
 
 #### Related Links
+* http://musicnaut.iki.fi/comp/linux/nokia_modem.html
 * http://permalink.gmane.org/gmane.linux.kernel/1700770 (stock kernel infos)
 * http://wiki.maemo.org/User:Jebba/Ofono
 * http://mg.pov.lt/maemo-irclog/%23maemo.2016-04-07.log.html (especially messages from Pali and Wizzup)
