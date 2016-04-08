@@ -43,6 +43,7 @@ Example with the Python3 scripts:
 ./online-modem
 ./register-auto # prints a dbus timeout, but seems to connect anyway?
 ./send-sms  55513371338 "hello world" 0
+./receive-sms # run this and *then* send a message. I could not receive messages which have already been sent that way.
 ...
 ```
 
