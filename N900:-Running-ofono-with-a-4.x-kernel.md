@@ -1,36 +1,63 @@
-#Work in progress, does not work yet!
+## Preparation
+#### Alternative 1) gpio switch with `nokia-modem pm=0`
+Use the [linux-n900](https://github.com/pali/linux-n900) kernel (eg. with the [debian900](https://github.com/dderby/debian900) scripts). Boot it up, then run `modprobe nokia-modem pm=0`. A `phonet0` device should appear:
 
-*This is based on what sre told me via e-mail and on what I have tried out. Please extend this article, if you find out anything!*
-
-
-We're trying to get ofonod working with 4.6-rc1 right now.
-Ofono needs two things:
-* the `phonet0` network device
-* exported GPIOS in `/dev/cmt/`
-
-### `phonet0` device
-At least on debian900 with systemd/udev, the phonet device is called `upnlink0` instead of `phonet0`. It might turn out later, that this is fine, but as it doesn't work yet I've renamed the device to `phonet0` with the following udev rule:
 ```
-SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="?*", KERNEL=="upnlink*", NAME="phonet0"  
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: upnlink0: <POINTOPOINT,NOARP> mtu 65541 qdisc noop state DOWN group default qlen 1
+    link/phonet 1b peer 00
+3: usb0 ...
+4: wlan0 ...
+17: phonet0: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 4000 qdisc pfifo_fast state UP group default qlen 100
+    link/phonet 15 peer 00
+    family 35 ???/0 scope link
 ```
-Add this, for example to: `/etc/udev/rules.d/99-rename-upnlink-to-phonet0.rules`. None of the usual udev reload rule commands worked for me, but the device was renamed after a reboot.
 
-**Alternatively** try to edit the rules in `/lib/udev/rules.d/97-ofono.rules` (Debian path).
+#### Alternative 2) recompile linux-n900 kernel without gpioswitch && gpio from nokia-modem
 
-### Exported GPIOS in `/dev/cmt/`
-Right before starting ofonod, execute the following:
-`ln -sf /sys/bus/hsi/devices/n900-modem /dev/cmt`
+*(Untested half knowledge)* From what I understand, this is basically the stock kernel. You will need:
 
-
-
-### Running ofonod in debug mode
-If ofonod is already started (check with `ps ax | grep ofonod`), kill it with `killall ofonod`.
-Start ofonod in debug mode and in foreground:
-`OFONO_ISI_DEBUG=1 OFONO_ISI_TRACE=1 ofonod -nd`
+* exported GPIOS in `/dev/cmt/` (run the following: `ln -sf /sys/bus/hsi/devices/n900-modem /dev/cmt`)
+* the `phonet0` network device (try modprobing some modules; you might need to edit the rules in `/lib/udev/rules.d/97-ofono.rules` (Debian path), if there is such a file.)
 
 
-### Trying to find the modem
-In the [ofono source code](https://git.kernel.org/cgit/network/ofono/ofono.git/tree/test), there are some python3 scripts, that can execute basic commands. Try out `list-modems` or `enable-modem` for example. *On my machine it does not work yet.* See also the usage descriptions from [this mail](http://permalink.gmane.org/gmane.linux.kernel/1700770).
+## Running ofonod in debug mode
+* If ofonod is already started (check with `ps ax | grep ofonod`), kill it with `killall ofonod`.
+* Start ofonod in debug mode and in foreground:
+* `OFONO_ISI_DEBUG=1 OFONO_ISI_TRACE=1 ofonod -nd`
 
-## Troubleshooting
+## Using ofonod
+Ofono provides a D-Bus interface. There are various ways to interact with that, using the python3 test scripts from the [ofono source code](https://git.kernel.org/cgit/network/ofono/ofono.git/tree/test), using [mdbus2](http://permalink.gmane.org/gmane.linux.kernel/1700770) and many others.
+
+Example with the Python3 scripts:
+```
+./list-modems # useful debug info, lists if the pin has been typed in etc.
+./enable-modem
+./enter-pin pin 12345
+./online-modem
+./register-auto # prints a dbus timeout, but seems to connect anyway?
+...
+```
+
+#### Troubleshooting
 I guess after symlinking, systemd was stuck at booting with the message "waiting for all network devices". Pressing `CTRL+C` continues booting though.
+
+
+#### Related Links
+* http://permalink.gmane.org/gmane.linux.kernel/1700770 (stock kernel infos)
+* http://wiki.maemo.org/User:Jebba/Ofono
+* http://mg.pov.lt/maemo-irclog/%23maemo.2016-04-07.log.html (especially messages from Pali and Wizzup)
+* http://elinux.org/N900
+* https://github.com/pali/linux-n900
+
+#### Thanks to
+*in alphabetic order*
+* Pali
+* sre
+* Wizzup
