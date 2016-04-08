@@ -59,6 +59,7 @@ I guess after symlinking, systemd was stuck at booting with the message "waiting
 
 #### Thanks to
 *in alphabetic order*
+* Aaro
 * Pali
 * sre
 * Wizzup
