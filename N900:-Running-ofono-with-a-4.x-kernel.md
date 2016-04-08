@@ -42,6 +42,7 @@ Example with the Python3 scripts:
 ./enter-pin pin 12345
 ./online-modem
 ./register-auto # prints a dbus timeout, but seems to connect anyway?
+./send-sms  55513371338 "hello world" 0
 ...
 ```
 
